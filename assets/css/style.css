@@ -101,6 +101,21 @@ details.skill { margin-top: 0; border-top: 0; padding-top: 0; }
 .skill > p { color: var(--c-muted); font-size: var(--fs-small); padding: 0 0 .5rem 1.1rem; max-width: 34rem; }
 .skill--plain { padding: .15rem 0 .15rem 1.1rem; }
 
+/* Section links at the top of the home page on narrow screens.
+   One line that stays at the top while scrolling; swipe sideways if it doesn't fit. */
+.jump {
+  position: sticky; top: 0; z-index: 1;
+  display: flex; gap: 1.25rem; overflow-x: auto; scrollbar-width: none;
+  padding: 0 20px; background: var(--c-ground); border-bottom: 1px solid var(--c-rule);
+  font-size: var(--fs-small); white-space: nowrap;
+}
+.jump::-webkit-scrollbar { display: none; }
+.jump a { padding: .7rem 0; color: var(--c-ink); text-decoration: none; }
+.jump a:hover, .jump a:focus-visible { color: var(--c-link); text-decoration: underline; }
+/* Leave room for the bar when a link scrolls to a section. */
+section[id], footer[id] { scroll-margin-top: 3rem; }
+@media (min-width: 1000px) { .jump { display: none; } }
+
 /* Home page on wide screens: sections split into two columns under the intro.
    Left: work and projects. Right: skills, volunteering, achievements. */
 @media (min-width: 1000px) {

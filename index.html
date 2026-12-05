@@ -12,6 +12,15 @@
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+  <!-- Section links, shown only on narrow screens (see .jump in style.css). -->
+  <nav class="jump" aria-label="Sections">
+    <a href="#work">Work</a>
+    <a href="#volunteering">Volunteering</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#achievements">Achievements</a>
+    <a href="#education">Education</a>
+  </nav>
   <main class="page page--wide">
     <header class="hero">
       <h1 class="hero__name" data-text="name">Vladimir Osmekhin</h1>
@@ -23,17 +32,17 @@
     <!-- One column on phones; two columns from 1000px wide (see .cols in style.css). -->
     <div class="cols">
       <div class="col">
-        <section aria-labelledby="h-work">
+        <section id="work" aria-labelledby="h-work">
           <h2 id="h-work">Work</h2>
           <ul class="rows" data-list="experience"></ul>
         </section>
 
-        <section aria-labelledby="h-volunteering">
+        <section id="volunteering" aria-labelledby="h-volunteering">
           <h2 id="h-volunteering">Volunteering</h2>
           <ul class="rows" data-list="volunteering"></ul>
         </section>
 
-        <section aria-labelledby="h-projects">
+        <section id="projects" aria-labelledby="h-projects">
           <h2 id="h-projects">Projects</h2>
           <ul class="rows" data-list="projects-short"></ul>
           <p class="more"><a href="projects.html">All projects and details</a></p>
@@ -41,7 +50,7 @@
       </div>
 
       <div class="col">
-        <section aria-labelledby="h-skills">
+        <section id="skills" aria-labelledby="h-skills">
           <h2 id="h-skills">Skills</h2>
           <ul class="skills" data-list="skills-main"></ul>
           <details class="details--inline">
@@ -51,7 +60,7 @@
           <p class="more"><a href="skills.html">All skills and details</a></p>
         </section>
 
-        <section aria-labelledby="h-awards">
+        <section id="achievements" aria-labelledby="h-awards">
           <h2 id="h-awards">Achievements</h2>
           <ul class="rows" data-list="achievements"></ul>
         </section>
@@ -60,7 +69,7 @@
   </main>
 
   <!-- Education: a full-width band at the bottom of the page. -->
-  <footer class="band" aria-labelledby="h-education">
+  <footer id="education" class="band" aria-labelledby="h-education">
     <div class="page page--wide band__inner">
       <h2 id="h-education">Education</h2>
       <div class="cols band__cols" data-list="education"></div>
