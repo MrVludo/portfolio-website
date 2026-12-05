@@ -180,14 +180,6 @@
     photo.hidden = false;
   }
 
-  // Section links (the bar on phones): jumping to a section also opens its drop-downs.
-  for (const a of document.querySelectorAll('.jump a[href^="#"]')) {
-    a.addEventListener("click", () => {
-      const target = a.hash && document.getElementById(a.hash.slice(1));
-      if (target) for (const d of target.querySelectorAll("details")) d.open = true;
-    });
-  }
-
   // "Open all / Close all" button for a page of drop-downs.
   // <button data-toggle-all="details.skill"> controls every element matching that selector.
   for (const button of document.querySelectorAll("[data-toggle-all]")) {
