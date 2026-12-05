@@ -112,6 +112,9 @@ details.skill { margin-top: 0; border-top: 0; padding-top: 0; }
 .jump::-webkit-scrollbar { display: none; }
 .jump a { padding: .7rem 0; color: var(--c-ink); text-decoration: none; }
 .jump a:hover, .jump a:focus-visible { color: var(--c-link); text-decoration: underline; }
+/* Home icon: back to the top of the page. Wider tap area than the icon itself. */
+.jump .jump__home { display: flex; align-items: center; padding-inline: .25rem; margin-left: -.25rem; }
+.jump__home svg { display: block; }
 /* Leave room for the bar when a link scrolls to a section. */
 section[id], footer[id] { scroll-margin-top: 3rem; }
 @media (min-width: 1000px) { .jump { display: none; } }
