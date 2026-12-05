@@ -6,6 +6,21 @@ services:
     runtime: static
     buildCommand: npm run build
     staticPublishPath: dist
+    # Short addresses: /skills serves skills.html (the .html address keeps working).
+    # One block per page. The build stops with an error if a page has no rule here.
+    routes:
+      - type: redirect
+        source: /projects/
+        destination: /projects
+      - type: rewrite
+        source: /projects
+        destination: /projects.html
+      - type: redirect
+        source: /skills/
+        destination: /skills
+      - type: rewrite
+        source: /skills
+        destination: /skills.html
     headers:
       - path: /*
         name: X-Content-Type-Options

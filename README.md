@@ -33,7 +33,8 @@ Opens on http://localhost:8080/ and prints the address other devices on the same
 - **Colour scheme:** change the `@import` line at the top of `assets/css/tokens.css` to one of the files in `assets/css/schemes/` (harvest, olive, cherry, linen, ember, dusk). Each scheme is seven `light-dark(day, night)` colours; copy one to make your own.
 - **Font:** `--f-text` in `tokens.css` + the Google Fonts `<link>` in the HTML files.
 - **Section headings and order:** the HTML files.
-- **New page or folder:** add it to `SITE_FILES` in `tools/build.js`, or it won't be published.
+- **New page:** put `page.html` in the project root. It is published automatically. For the short address `/page`, copy the `projects` block under `routes:` in `render.yaml` and change the names; the build stops with a message if you forget.
+- **New folder besides `assets/`:** add it to the copy list in `tools/build.js`.
 
 Text from `content.js` is always inserted as plain text, so it can't break the markup.
 

@@ -50,6 +50,13 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  // Short addresses, like on Render: /skills serves skills.html, /skills/ redirects to /skills.
+  if (urlPath.length > 1 && urlPath.endsWith("/") && fs.existsSync(file.replace(/[\\/]+$/, "") + ".html")) {
+    res.writeHead(301, { Location: urlPath.slice(0, -1) }).end();
+    return;
+  }
+  if (!path.extname(file) && fs.existsSync(file + ".html")) file += ".html";
+
   fs.stat(file, (err, stat) => {
     if (!err && stat.isDirectory()) file = path.join(file, "index.html");
     fs.readFile(file, (readErr, data) => {
