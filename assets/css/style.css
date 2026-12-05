@@ -156,6 +156,19 @@ html:has(body > .band) { background: var(--c-band); }
 .edu__notes li { padding-left: 1.1rem; position: relative; }
 .edu__notes li::before { content: "–"; position: absolute; left: 0; color: var(--c-muted); }
 .edu__list { display: grid; gap: .4rem; margin-top: .5rem; }
+/* Course and exam lists: the toggle is a small outlined button. */
+.edu .details--inline { margin-top: 1rem; }
+.edu .details--inline > summary {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .4rem .9rem; border: 1px solid var(--c-link-line); border-radius: 6px;
+  background: var(--c-ground); color: var(--c-ink); text-decoration: none;
+  font-size: var(--fs-small); list-style: none;
+}
+.edu .details--inline > summary::-webkit-details-marker { display: none; }
+.edu .details--inline > summary::after { content: "▾"; color: var(--c-muted); transition: transform .15s; }
+.edu .details--inline[open] > summary::after { transform: rotate(180deg); }
+.edu .details--inline > summary:hover { border-color: var(--c-link); color: var(--c-link); }
+.edu .details--inline[open] > summary { margin-bottom: .5rem; }
 .edu__code { white-space: nowrap; }
 .edu + .edu { margin-top: var(--gap); }
 
