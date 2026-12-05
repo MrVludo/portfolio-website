@@ -15,7 +15,7 @@ const LINK = {
   junction: "https://2026.hackjunction.com",
   datatahti: "https://datatahti.fi",
   domino: "https://www.hs.fi/helsinki/art-2000010207508.html",
-  helma: "https://www.hel.fi/fi/kasvatus-ja-koulutus/maunulan-yhteiskoulu-ja-helsingin-matematiikkalukio",
+  helma: "https://www.mayk.fi/tietoa-meista/hakuohjeet-lukio/",
   o1: "https://plus.cs.aalto.fi/o1/",
   qtfWorkshop: "https://qtf.fi/sab2025/",
   repo: (name) => `https://github.com/MrVludo/${name}`
@@ -152,7 +152,7 @@ window.SITE = {
     {
       school: "Helsingin matematiikkalukio",
       url: LINK.helma,
-      logo: "hel",
+      logo: "helma",
       programme: "Upper secondary school specialising in mathematics",
       years: "2022–25",
       notes: [

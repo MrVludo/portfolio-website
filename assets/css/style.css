@@ -92,7 +92,7 @@ details[open] summary { margin-bottom: .75rem; }
 .text-button:focus-visible { outline: 2px solid var(--c-link); outline-offset: 2px; border-radius: 2px; }
 
 /* Skills page: one line per skill. Skills with details open in place; plain ones line up with them. */
-.skill-list { display: grid; gap: .35rem; }
+.skill-list { display: grid; gap: .6rem; }
 details.skill { margin-top: 0; border-top: 0; padding-top: 0; }
 .skill > summary { font-weight: 400; padding-block: .15rem; cursor: pointer; }
 .skill > summary::marker { color: var(--c-link); }
