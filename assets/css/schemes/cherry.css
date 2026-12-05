@@ -1,0 +1,10 @@
+/* Ink & Cherry: palette 780000 C1121F FDF0D5 003049 669BBC. Navy text, cherry links. */
+:root {
+  --c-ground: light-dark(#fdf0d5, #002536);
+  --c-ink: light-dark(#003049, #fdf0d5);
+  --c-muted: light-dark(#4d6b80, #669bbc);
+  --c-rule: light-dark(#ebd8b6, #1c4a63);
+  --c-link: light-dark(#c1121f, #f08a8f);
+  --c-link-line: light-dark(#e3a59b, #a8323a);
+  --c-mark: light-dark(#f5d3c6, #780000);
+}

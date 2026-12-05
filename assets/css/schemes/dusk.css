@@ -1,0 +1,10 @@
+/* Dusk: palette 22223B 4A4E69 9A8C98 C9ADA7 F2E9E4. Soft greys and mauve. */
+:root {
+  --c-ground: light-dark(#f2e9e4, #22223b);
+  --c-ink: light-dark(#22223b, #f2e9e4);
+  --c-muted: light-dark(#776b75, #9a8c98);
+  --c-rule: light-dark(#e2d2cc, #36364f);
+  --c-link: light-dark(#4a4e69, #c9ada7);
+  --c-link-line: light-dark(#9a8c98, #6d6680);
+  --c-mark: light-dark(#c9ada7, #4a4e69);
+}

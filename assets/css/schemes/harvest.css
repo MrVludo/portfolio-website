@@ -1,0 +1,10 @@
+/* Autumn Harvest: wheat paper, bark ink, pumpkin links. */
+:root {
+  --c-ground: light-dark(#f7efe2, #1d1612);
+  --c-ink: light-dark(#2b1d14, #efe3d2);
+  --c-muted: light-dark(#7a6250, #b39d89);
+  --c-rule: light-dark(#e4d3bb, #3a2c23);
+  --c-link: light-dark(#b0461a, #ee9058);
+  --c-link-line: light-dark(#e0a35f, #8a5232);
+  --c-mark: light-dark(#f0d59a, #5a4220);
+}

@@ -1,0 +1,8 @@
+# Build output (created by npm run build on Render)
+dist/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,15 @@
+# Render Blueprint: deploys the portfolio as a static site (no server, free plan).
+# The build copies only the site files into dist/, so README, tools and .git are never published.
+services:
+  - type: web
+    name: portfolio-website
+    runtime: static
+    buildCommand: npm run build
+    staticPublishPath: dist
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin

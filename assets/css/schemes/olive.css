@@ -1,0 +1,11 @@
+/* Olive Grove: palette 606C38 283618 FEFAE0 DDA15E BC6C25.
+   The light-theme link is BC6C25 darkened to #9e5a1e so small text stays readable. */
+:root {
+  --c-ground: light-dark(#fefae0, #283618);
+  --c-ink: light-dark(#283618, #fefae0);
+  --c-muted: light-dark(#606c38, #c5c9a4);
+  --c-rule: light-dark(#ecdcb4, #3f4e2b);
+  --c-link: light-dark(#9e5a1e, #dda15e);
+  --c-link-line: light-dark(#dda15e, #bc6c25);
+  --c-mark: light-dark(#f3dcae, #606c38);
+}

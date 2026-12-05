@@ -1,0 +1,32 @@
+/*
+ * COLOUR SCHEME: change the file name on the next line. Available in assets/css/schemes/:
+ *   harvest.css  Autumn Harvest: wheat paper, pumpkin links (default)
+ *   olive.css    Olive Grove: cream and dark olive, caramel links
+ *   cherry.css   Ink & Cherry: cream and navy, cherry-red links
+ *   linen.css    Linen: near-black on linen, slate links
+ *   ember.css    Ember: off-white and charcoal, orange underlines
+ *   dusk.css     Dusk: soft grey and mauve
+ * Each scheme has a light and a night version: light-dark(day, night).
+ * To make a new one, copy a scheme file and change its seven colours.
+ */
+@import url("schemes/linen.css");
+
+/* Type, size and spacing (shared by every scheme). */
+:root {
+  color-scheme: light dark;
+
+  --f-text: "Source Serif 4", Georgia, "Times New Roman", serif;
+
+  --fs-name: 30px;
+  --fs-body: 18px;
+  --fs-small: 15px;
+
+  --measure: 36rem;      /* column width */
+  --gap: 2.25rem;        /* space above each section's rule */
+  --rule-space: 1.25rem; /* space between a rule and the heading under it */
+  --col-gap: 4.5rem;     /* space between the two home-page columns on wide screens */
+  --photo-size: 152px;   /* portrait width (height follows at 4:5); smaller on phones in style.css */
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }

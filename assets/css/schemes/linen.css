@@ -1,0 +1,10 @@
+/* Linen: palette 0A0908 22333B EAE0D5 C6AC8F 5E503F. Near-black on linen, slate links. */
+:root {
+  --c-ground: light-dark(#eae0d5, #0a0908);
+  --c-ink: light-dark(#0a0908, #eae0d5);
+  --c-muted: light-dark(#5e503f, #c6ac8f);
+  --c-rule: light-dark(#d8c9b5, #2a2622);
+  --c-link: light-dark(#22333b, #9fb7c2);
+  --c-link-line: light-dark(#a88f72, #5e503f);
+  --c-mark: light-dark(#c6ac8f, #22333b);
+}

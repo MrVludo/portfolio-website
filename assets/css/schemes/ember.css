@@ -1,0 +1,11 @@
+/* Ember: palette FFFCF2 CCC5B9 403D39 252422 EB5E28.
+   EB5E28 is too light for text on the light ground, so there links are ink with an ember underline. */
+:root {
+  --c-ground: light-dark(#fffcf2, #252422);
+  --c-ink: light-dark(#252422, #fffcf2);
+  --c-muted: light-dark(#6e6862, #ccc5b9);
+  --c-rule: light-dark(#e6e0d4, #403d39);
+  --c-link: light-dark(#252422, #eb5e28);
+  --c-link-line: light-dark(#eb5e28, #8a3a1a);
+  --c-mark: light-dark(#f8d2bf, #403d39);
+}
