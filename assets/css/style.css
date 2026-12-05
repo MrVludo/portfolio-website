@@ -102,7 +102,7 @@ details.skill { margin-top: 0; border-top: 0; padding-top: 0; }
 .skill--plain { padding: .15rem 0 .15rem 1.1rem; }
 
 /* Section links at the top of the home page on narrow screens.
-   One line that stays at the top while scrolling; swipe sideways if it doesn't fit. */
+   One line that stays at the top while scrolling. Any section with an id can be linked. */
 .jump {
   position: sticky; top: 0; z-index: 1;
   display: flex; gap: 1.25rem; overflow-x: auto; scrollbar-width: none;
