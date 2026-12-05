@@ -150,7 +150,7 @@ window.SITE = {
           { name: "Mathematics, advanced syllabus", note: "Laudatur (L), highest grade" },
           { name: "Russian, advanced syllabus", note: "Laudatur (L), highest grade" },
           { name: "English, basic syllabus", note: "Eximia cum laude approbatur (E)" },
-          { name: "Finnish as a second language", note: "Eximia cum laude approbatur (E)" },
+          { name: "Finnish", note: "Eximia cum laude approbatur (E)" },
           { name: "Physics", note: "Eximia cum laude approbatur (E)" }
         ]
       }
