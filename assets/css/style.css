@@ -26,6 +26,16 @@ ul { list-style: none; margin: 0; padding: 0; }
 section, .project { margin-top: var(--gap); padding-top: var(--rule-space); border-top: 1px solid var(--c-rule); }
 .cols { margin-top: var(--gap); }
 .cols .col > section:first-child { margin-top: 0; }
+/* Home page sections sit on slightly darker panels instead of hairlines.
+   The panel reaches a little past the text on both sides, so the text stays aligned with the header above. */
+.page > .cols > .col > section {
+  background: color-mix(in srgb, var(--c-ink) 4%, var(--c-ground));
+  border-top: 0; border-radius: 8px;
+  margin-inline: -1rem; margin-top: 1rem; padding: var(--rule-space) 1rem;
+}
+.page > .cols > .col > section:first-child { margin-top: 0; }
+/* On narrow screens the two columns stack: same gap between them as between panels. */
+@media (max-width: 999.98px) { .page > .cols > .col + .col { margin-top: 1rem; } }
 
 /* Links: always coloured and underlined, so they read as links. */
 a { color: var(--c-link); text-decoration: underline; text-decoration-color: var(--c-link-line); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
@@ -138,6 +148,8 @@ section[id], footer[id] { scroll-margin-top: 3rem; }
   .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .col:first-child { padding-right: calc(var(--col-gap) / 2); }
   .col + .col { padding-left: calc(var(--col-gap) / 2); border-left: 1px solid var(--c-rule); }
+  /* Home page: the panels already separate the columns, so no line between them. */
+  .page > .cols > .col + .col { border-left: 0; }
   .page--wide > .band__cols { max-width: none; }
   .band__cols .edu + .edu { margin-top: 0; }
 }
@@ -155,10 +167,7 @@ html:has(body > .band) { background: var(--c-band); }
 .edu__notes { margin-top: .5rem; font-size: var(--fs-small); }
 .edu__notes li { padding-left: 1.1rem; position: relative; }
 .edu__notes li::before { content: "–"; position: absolute; left: 0; color: var(--c-muted); }
-.edu__list { display: grid; margin-top: .5rem; }
-/* Rows alternate between two shades so each course or exam reads as its own box. */
-.edu__list > li { padding: .45rem .7rem; border-radius: 4px; }
-.edu__list > li:nth-child(odd) { background: color-mix(in srgb, var(--c-ink) 5%, transparent); }
+.edu__list { display: grid; gap: .4rem; margin-top: .5rem; }
 /* Course and exam lists: the toggle is a small outlined button. */
 .edu .details--inline { margin-top: 1rem; }
 .edu .details--inline > summary {
