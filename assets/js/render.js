@@ -50,17 +50,31 @@
   const richText = (value) =>
     (Array.isArray(value) ? value : [value]).map((part) => (typeof part === "string" ? part : link(part)));
 
-  // An organisation or event name: a link when it has a url, plain text otherwise.
-  const org = (name, url) => (url ? link({ text: name, href: url }) : name);
+  // One-colour icon (assets/icons/<name>.svg), drawn in the text colour so it follows the scheme.
+  // Set as an inline style so the path is relative to the page, not to the stylesheet.
+  const icon = (name) => {
+    if (!name) return null;
+    const el = h("span", { class: "icon", "aria-hidden": "true" });
+    el.style.maskImage = el.style.webkitMaskImage = `url("assets/icons/${name}.svg")`;
+    return el;
+  };
+
+  // Full-colour organisation logo (assets/icons/org/<name>.png). Decorative: the name is next to it.
+  const logo = (name) =>
+    name ? h("img", { class: "logo", src: `assets/icons/org/${name}.png`, alt: "", width: 16, height: 16 }) : null;
+
+  // An organisation or event name: a link when it has a url, plain text otherwise. Logo first, if any.
+  const org = (name, url, logoName) => [logo(logoName), url ? link({ text: name, href: url }) : name];
 
   // A role with its organisation and an optional one-line note (work, volunteering).
   const job = (e) =>
     row(e.years,
-      h("span", { class: "row__title" }, e.role), ", ", org(e.org, e.url),
+      h("span", { class: "row__title" }, e.role), ", ", org(e.org, e.url, e.logo),
       e.note ? h("p", { class: "row__note" }, richText(e.note)) : null);
 
   // A skill is "C++" or { name: "C++", details: "…" }.
   const skillName = (s) => (typeof s === "string" ? s : s.name);
+  const skillIcon = (s) => icon((site.skillIcons || {})[skillName(s)]);
   const skillDetails = (s) => (typeof s === "string" ? null : s.details || null);
 
   // Home page: one line per skill group, group name on the left, names on the right.
@@ -71,7 +85,7 @@
       .map((g) =>
         h("li", { class: "skills__row" },
           h("span", { class: "skills__group" }, g.group),
-          h("ul", { class: "tags" }, g[key].map((s) => h("li", null, skillName(s))))));
+          h("ul", { class: "tags" }, g[key].map((s) => h("li", null, skillIcon(s), skillName(s))))));
 
   // Skills page: every group with all its skills. Skills with details open like a drop-down.
   const skillPageGroups = () =>
@@ -81,8 +95,8 @@
         h("ul", { class: "skill-list" },
           [...(g.main || []), ...(g.more || [])].map((s) =>
             skillDetails(s)
-              ? h("li", null, h("details", { class: "skill", open: "" }, h("summary", null, skillName(s)), h("p", null, richText(skillDetails(s)))))
-              : h("li", { class: "skill skill--plain" }, skillName(s))))));
+              ? h("li", null, h("details", { class: "skill", open: "" }, h("summary", null, skillIcon(s), skillName(s)), h("p", null, richText(skillDetails(s)))))
+              : h("li", { class: "skill skill--plain" }, skillIcon(s), skillName(s))))));
 
   const renderers = {
     links: () => site.links.map((l) => h("li", null, link(l))),
@@ -99,7 +113,7 @@
     education: () =>
       (site.education || []).map((e) =>
         h("article", { class: "col edu" },
-          h("h3", null, org(e.school, e.url)),
+          h("h3", null, org(e.school, e.url, e.logo)),
           h("p", null, e.programme),
           h("p", { class: "muted edu__years" }, e.years),
           (e.notes || []).length ? h("ul", { class: "edu__notes" }, e.notes.map((n) => h("li", null, richText(n)))) : null,
@@ -115,7 +129,7 @@
             : null)),
 
     achievements: () =>
-      site.achievements.map((a) => row(a.years, a.text, a.org ? [", ", org(a.org, a.url)] : null)),
+      site.achievements.map((a) => row(a.years, a.text, a.org ? [", ", org(a.org, a.url, a.logo)] : null)),
 
     // Home page: one line per featured project. The title links to the project itself (url), if it has one.
     "projects-short": () =>
@@ -123,14 +137,14 @@
         row(p.year,
           p.url
             ? h("a", { class: "row__title ext", href: p.url, target: "_blank", rel: "noopener noreferrer" }, p.title)
-            : h("span", { class: "row__title" }, p.title),
+            : h("span", { class: "row__title" }, logo(p.logo), p.title),
           h("p", { class: "row__note" }, richText(p.tagline)))),
 
     // Projects page: featured projects in full.
     "projects-featured": () =>
       featured.map((p) =>
         h("article", { class: "project", id: slug(p.title) },
-          h("h2", null, p.title),
+          h("h2", null, logo(p.logo), p.title),
           h("p", { class: "project__meta" }, p.year, " · ", p.tech),
           h("p", null, richText(p.summary)),
           h("ul", { class: "links" }, p.links.map((l) => h("li", null, link(l)))))),

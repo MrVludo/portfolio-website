@@ -36,13 +36,14 @@ window.SITE = {
   ],
 
   // `url` (optional) makes the organisation name a link.
+  // `logo` (optional) is a file name in assets/icons/org/ without .png, shown before the name.
   experience: [
     {
-      years: "2025", role: "Data automation intern", org: "Arivin Therapeutics", url: LINK.arivin,
+      years: "2025", role: "Data automation intern", org: "Arivin Therapeutics", url: LINK.arivin, logo: "arivin",
       note: ["Built an app for analysing and visualising experimental data, and a ", { text: "parking booking site", href: LINK.repo("bookingparking") }, "."]
     },
     { years: "2021–25", role: "Web designer and video editor", org: "Microzoomer", url: "https://www.microzoomer.com" },
-    { years: "2021", role: "Research assistant intern", org: "VTT", url: "https://www.vttresearch.com" }
+    { years: "2021", role: "Research assistant intern", org: "VTT", url: "https://www.vttresearch.com", logo: "vtt" }
   ],
 
   /*
@@ -96,18 +97,30 @@ window.SITE = {
     }
   ],
 
+  /*
+   * Small logos before skill names (home and skills page).
+   * Skill name -> file name in assets/icons/ without .svg. Icons are one colour and follow the colour scheme.
+   * New icons: https://simpleicons.org (free), save the SVG into assets/icons/.
+   */
+  skillIcons: {
+    "C++": "cplusplus", "Python": "python", "JavaScript": "javascript", "TypeScript": "typescript",
+    "HTML": "html5", "Kotlin": "kotlin", "Scala": "scala",
+    "Linux": "linux", "Git": "git", "Docker": "docker", "Arch Linux": "archlinux", "Linux servers": "linux",
+    "Claude Code": "claude", "GitHub Copilot": "githubcopilot"
+  },
+
   // Same fields as experience.
   volunteering: [
-    { years: "2026", role: "Event volunteer", org: "Slush", url: "https://slush.org", note: "Helped run the event for companies and guided attendees." },
-    { years: "2025", role: "Tech support volunteer", org: "Quantum Technology Finland", url: LINK.qtfWorkshop, note: "Technical support at the QTF scientific workshop, Aalto University." }
+    { years: "2026", role: "Event volunteer", org: "Slush", url: "https://slush.org", logo: "slush", note: "Helped run the event for companies and guided attendees." },
+    { years: "2025", role: "Tech support volunteer", org: "Quantum Technology Finland", url: LINK.qtfWorkshop, logo: "qtf", note: "Technical support at the QTF scientific workshop, Aalto University." }
   ],
 
   // Shown as "text, org". `url` makes the org a link.
   achievements: [
-    { years: "2024–25", text: "Finalist", org: "MAOL Datatähti programming competition", url: LINK.datatahti },
+    { years: "2024–25", text: "Finalist", org: "MAOL Datatähti programming competition", url: LINK.datatahti, logo: "maol" },
     { years: "2024", text: "World record with a 6-bit domino computer", org: "TuKoKe", url: LINK.domino },
-    { years: "2022", text: "Top 50", org: "national mathematics competition", url: "https://matematiikkakilpailut.fi" },
-    { years: "", text: "Winner", org: "Finnish Junior Chess Championships", url: "https://www.shakkiliitto.fi" }
+    { years: "2022", text: "Top 50", org: "national mathematics competition", url: "https://matematiikkakilpailut.fi", logo: "matematiikkakilpailut" },
+    { years: "", text: "Winner", org: "Finnish Junior Chess Championships", url: "https://www.shakkiliitto.fi", logo: "shakkiliitto" }
   ],
 
   /*
@@ -119,6 +132,7 @@ window.SITE = {
     {
       school: "Aalto University",
       url: "https://www.aalto.fi/en",
+      logo: "aalto",
       programme: "Bachelor of Science (Technology), Information Networks",
       years: "2026–",
       notes: [],
@@ -138,6 +152,7 @@ window.SITE = {
     {
       school: "Helsingin matematiikkalukio",
       url: LINK.helma,
+      logo: "hel",
       programme: "Upper secondary school specialising in mathematics",
       years: "2022–25",
       notes: [
@@ -169,6 +184,7 @@ window.SITE = {
     {
       featured: true,
       title: "Junction 2026",
+      logo: "junction",
       year: "2026",
       tech: "TypeScript, Python",
       tagline: ["Three ", { text: "hackathon", href: LINK.junction }, " projects with my team."],

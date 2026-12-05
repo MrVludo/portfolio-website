@@ -101,6 +101,13 @@ details.skill { margin-top: 0; border-top: 0; padding-top: 0; }
 .skill > p { color: var(--c-muted); font-size: var(--fs-small); padding: 0 0 .5rem 1.1rem; max-width: 34rem; }
 .skill--plain { padding: .15rem 0 .15rem 1.1rem; }
 
+/* Small icons before names. .icon: one-colour, takes the muted text colour. .logo: organisation logo in colour. */
+.icon, .logo { display: inline-block; width: 1em; height: 1em; margin-right: .4em; vertical-align: -.14em; flex: none; }
+.icon { background-color: var(--c-muted); mask: center / contain no-repeat; -webkit-mask: center / contain no-repeat; }
+.logo { border-radius: 3px; object-fit: contain; }
+/* Don't leave a lone word or ↗ on the last line of a row. */
+.row > div, .edu h3 { text-wrap: pretty; }
+
 /* Section links at the top of the home page on narrow screens.
    One line that stays at the top while scrolling. Any section with an id can be linked. */
 .jump {
