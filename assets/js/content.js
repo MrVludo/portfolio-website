@@ -27,7 +27,7 @@ window.SITE = {
   photo: { src: "assets/img/portrait.jpg", alt: "Portrait of Vladimir Osmekhin" },
   intro: "Software developer and competitive programmer. I study Information Networks at Aalto University and write mostly C++ and Python.",
 
-  // `text` is what the reader sees. External links get a ↗ automatically.
+  // `text` is what the reader sees. Links to other sites open in a new tab.
   links: [
     { text: "vladimir.osmekhin@gmail.com", href: "mailto:vladimir.osmekhin@gmail.com" },
     { text: "GitHub", href: LINK.github },

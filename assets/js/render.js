@@ -29,7 +29,7 @@
 
   const isExternal = (href) => /^https?:\/\//.test(href);
 
-  // External links open in a new tab and get a ↗ via CSS (a.ext).
+  // Links to other sites open in a new tab.
   function link({ text, href }) {
     return isExternal(href)
       ? h("a", { href, class: "ext", target: "_blank", rel: "noopener noreferrer" }, text)
