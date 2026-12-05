@@ -155,7 +155,10 @@ html:has(body > .band) { background: var(--c-band); }
 .edu__notes { margin-top: .5rem; font-size: var(--fs-small); }
 .edu__notes li { padding-left: 1.1rem; position: relative; }
 .edu__notes li::before { content: "–"; position: absolute; left: 0; color: var(--c-muted); }
-.edu__list { display: grid; gap: .4rem; margin-top: .5rem; }
+.edu__list { display: grid; margin-top: .5rem; }
+/* Rows alternate between two shades so each course or exam reads as its own box. */
+.edu__list > li { padding: .45rem .7rem; border-radius: 4px; }
+.edu__list > li:nth-child(odd) { background: color-mix(in srgb, var(--c-ink) 5%, transparent); }
 /* Course and exam lists: the toggle is a small outlined button. */
 .edu .details--inline { margin-top: 1rem; }
 .edu .details--inline > summary {
